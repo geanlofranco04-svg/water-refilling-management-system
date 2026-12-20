@@ -7,9 +7,17 @@ import db
 st.set_page_config(page_title='Water Refilling Management System', page_icon='💧', layout='wide')
 db.init()
 st.markdown('''<style>
-[data-testid="stSidebar"]{border-right:1px solid #d5e7f8;}
-[data-testid="stMetric"]{background:#f0f8ff;border:1px solid #d5e7f8;border-radius:12px;padding:14px;}
-.block-container{padding-top:2rem;max-width:1400px;}
+/* Translucent blue adapts to the active Streamlit light or dark theme. */
+[data-testid="stSidebar"]{border-right:1px solid rgba(75,145,204,.22);}
+[data-testid="stMetric"]{
+    background:rgba(35,125,200,.14);
+    border:1px solid rgba(79,156,221,.35);
+    border-radius:12px;
+    padding:16px;
+}
+[data-testid="stMetricLabel"]{opacity:1;}
+[data-testid="stMetricValue"]{font-weight:650;}
+.block-container{padding-top:4.5rem;max-width:1400px;}
 </style>''', unsafe_allow_html=True)
 
 def money(cents): return f'₱{cents/100:,.2f}'
@@ -199,7 +207,7 @@ with st.sidebar:
     if st.button('Sign out',use_container_width=True):
         st.session_state.clear(); st.rerun()
     st.caption('Agusan del Sur State University · IS 108 · BSIS - 3C')
-st.caption('WATER REFILLING MANAGEMENT SYSTEM')
+if page!='Dashboard': st.caption('WATER REFILLING MANAGEMENT SYSTEM')
 if 'flash' in st.session_state: st.success(st.session_state.pop('flash'))
 orders=frame_orders(); inventory=db.rows('SELECT * FROM inventory ORDER BY id'); customers=db.rows('SELECT * FROM customers ORDER BY name')
 product_map={r['id']:r for r in inventory}; customer_map={r['id']:r for r in customers}
